@@ -379,8 +379,7 @@ void MainScreen::CreateMainButtons(UI::LinearLayout *parent, bool portrait) {
     auto *settings = new GameSettingsScreen(Path());
     settings->OpenTab("GameSettingsNetworking");
     this->screenManager()->push(settings);
-});	gold->SetShine(true);
-		}
+});
 		parent->SetRoundCorners();
 		return;
 	} else {
