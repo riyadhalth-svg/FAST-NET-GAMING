@@ -375,14 +375,11 @@ void MainScreen::CreateMainButtons(UI::LinearLayout *parent, bool portrait) {
 		}
 		parent->Add(new Choice(ImageID("I_GEAR"), new LinearLayoutParams()))->OnClick.Handle(this, &MainScreen::OnGameSettings);
 		parent->Add(new Choice(ImageID("I_INFO"), new LinearLayoutParams()))->OnClick.Handle(this, &MainScreen::OnCredits);
-		if (showGold) {
-			Choice *gold = parent->Add(new Choice(ImageID("I_ICON_GOLD"), new LinearLayoutParams()));
-			gold->OnClick.Add([this](UI::EventParams &) {
-				LaunchBuyGold(this->screenManager());
-			});
-			gold->SetIconRight(ImageID("I_ICON_GOLD"), 0.5f);
-			gold->SetImageScale(0.6f);  // for the left icon.
-			gold->SetShine(true);
+		parent->Add(new Choice(ImageID("I_WIFI"), new LinearLayoutParams()))->OnClick.Add([this](UI::EventParams &) {
+    auto *settings = new GameSettingsScreen(Path());
+    settings->OpenTab("GameSettingsNetworking");
+    this->screenManager()->push(settings);
+});	gold->SetShine(true);
 		}
 		parent->SetRoundCorners();
 		return;
